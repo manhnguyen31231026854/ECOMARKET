@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EcoMarket</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f6f8f6;
+      color: #222;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #dcdcdc;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .left-header,
+    .right-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 30px;
+      font-weight: bold;
+      color: #1f9d55;
+      margin-right: 12px;
+    }
+
+    .nav-btn {
+      border: none;
+      background: none;
+      font-size: 17px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #222;
+      padding: 8px 4px;
+      border-bottom: 3px solid transparent;
+      transition: 0.2s;
+    }
+
+    .nav-btn.active,
+    .nav-btn:hover {
+      color: #1f9d55;
+      border-bottom: 3px solid #1f9d55;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: #f1f3f1;
+      padding: 10px 14px;
+      border-radius: 30px;
+      min-width: 260px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      width: 100%;
+      font-size: 15px;
+    }
+
+    .chat-toggle-btn {
+      border: none;
+      background: #edf7f0;
+      color: #1f9d55;
+      padding: 10px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      position: relative;
+    }
+
+    .chat-toggle-btn:hover {
+      background: #dff0e5;
+    }
+
+    .badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #e53935;
+      color: white;
+      font-size: 11px;
+      border-radius: 50%;
+      min-width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+    }
+
+    .hero {
+      background: linear-gradient(to right, #dff4e5, #edf9f1);
+      padding: 46px 24px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      color: #197a43;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 17px;
+      color: #555;
+    }
+
+    .container {
+      width: 92%;
+      max-width: 1200px;
+      margin: 28px auto;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      transition: 0.2s;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      background: #e8e8e8;
+    }
+
+    .card-content {
+      padding: 16px;
+    }
+
+    .product-name {
+      font-size: 18px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+
+    .product-desc {
+      font-size: 14px;
+      color: #666;
+      margin-bottom: 10px;
+      min-height: 40px;
+    }
+
+    .product-price {
+      color: #1f9d55;
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .seller-text {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 8px;
+    }
+
+    .stock-text {
+      font-size: 14px;
+      color: #444;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .sold-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: #e53935;
+      color: white;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      z-index: 2;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 10px;
+      background: #1f9d55;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-top: 8px;
+    }
+
+    .btn-primary:hover {
+      background: #187a41;
+    }
+
+    .btn-disabled {
+      background: #bdbdbd !important;
+      cursor: not-allowed !important;
+    }
+
+    .box {
+      background: white;
+      padding: 22px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .small-btn {
+      border: none;
+      background: #edf7f0;
+      color: #1f9d55;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .small-btn:hover {
+      background: #dff0e5;
+    }
+
+    .danger-btn {
+      background: #fdecec;
+      color: #b42318;
+    }
+
+    .danger-btn:hover {
+      background: #fbd9d9;
+    }
+
+    .message {
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 14px;
+    }
+
+    .success {
+      background: #e7f7ed;
+      color: #156c38;
+    }
+
+    .error {
+      background: #fdecec;
+      color: #b42318;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-total {
+      margin-top: 16px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #1f9d55;
+    }
+
+    .empty-text {
+      color: #666;
+      font-style: italic;
+    }
+
+    .profile-info p {
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+
+    /* CHATBOX kiểu messenger */
+    .chat-popup {
+      position: fixed;
+      top: 85px;
+      right: 28px;
+      width: 720px;
+      max-width: calc(100vw - 24px);
+      height: 480px;
+      background: white;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+      overflow: hidden;
+      z-index: 1000;
+      border: 1px solid #e5e5e5;
+      display: grid;
+      grid-template-columns: 250px 1fr;
+    }
+
+    .chat-sidebar {
+      border-right: 1px solid #eee;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-sidebar-header {
+      padding: 16px;
+      font-weight: bold;
+      border-bottom: 1px solid #eee;
+      color: #1f9d55;
+    }
+
+    .conversation-list {
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .conversation-item {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .conversation-item:hover,
+    .conversation-item.active {
+      background: #edf7f0;
+    }
+
+    .conversation-name {
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+
+    .conversation-preview {
+      font-size: 13px;
+      color: #666;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-main {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .chat-main-header {
+      background: #1f9d55;
+      color: white;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: bold;
+    }
+
+    .chat-main-body {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f8faf8;
+    }
+
+    .chat-bubble {
+      padding: 10px 12px;
+      border-radius: 14px;
+      max-width: 75%;
+      line-height: 1.4;
+      font-size: 14px;
+      word-wrap: break-word;
+    }
+
+    .chat-me {
+      background: #dff4e5;
+      align-self: flex-end;
+    }
+
+    .chat-other {
+      background: #f1f1f1;
+      align-self: flex-start;
+    }
+
+    .chat-meta {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+    }
+
+    .chat-main-footer {
+      border-top: 1px solid #eee;
+      padding: 12px;
+      background: white;
+    }
+
+    .chat-input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .chat-input-row textarea {
+      width: 100%;
+      min-height: 48px;
+      max-height: 120px;
+      resize: vertical;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      padding: 20px;
+      background: #fff;
+      border-top: 1px solid #ddd;
+      color: #777;
+    }
+
+    @media (max-width: 768px) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      .search-box {
+        min-width: 100%;
+      }
+
+      .hero h1 {
+        font-size: 30px;
+      }
+
+      .container {
+        width: 95%;
+      }
+
+      header {
+        padding: 16px 18px;
+      }
+
+      .chat-popup {
+        width: calc(100% - 20px);
+        right: 10px;
+        top: 140px;
+        height: 520px;
+        grid-template-columns: 1fr;
+      }
+
+      .chat-sidebar {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="left-header">
+      <div class="logo">EcoMarket</div>
+      <button class="nav-btn active" id="shopTabBtn" onclick="switchTab('shop')">Mua sắm</button>
+      <button class="nav-btn" id="passTabBtn" onclick="switchTab('pass')">Pass đồ</button>
+      <button class="nav-btn" id="cartTabBtn" onclick="switchTab('cart')">Giỏ hàng</button>
+      <button class="nav-btn" id="profileTabBtn" onclick="switchTab('profile')">Trang cá nhân</button>
+    </div>
+
+    <div class="right-header">
+      <div class="search-box">
+        🔍&nbsp;
+        <input type="text" id="searchInput" placeholder="Tìm kiếm sản phẩm..." oninput="renderProducts()" />
+      </div>
+
+      <button class="chat-toggle-btn" onclick="toggleChatPopup()">
+        Chat
+        <span class="badge" id="chatBadge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>EcoMarket</h1>
+    <p>Nền tảng mua bán và pass đồ dành cho sinh viên</p>
+  </section>
+
+  <div class="container">
+    <div id="messageArea"></div>
+
+    <section id="shopSection">
+      <h2 class="section-title">Sản phẩm</h2>
+      <div id="productsGrid" class="products-grid"></div>
+    </section>
+
+    <section id="passSection" class="hidden">
+      <h2 class="section-title">Đăng bán / Pass đồ</h2>
+
+      <div class="box">
+        <div class="form-group">
+          <label for="passName">Tên sản phẩm</label>
+          <input type="text" id="passName" placeholder="Ví dụ: Áo hoodie xanh" />
+        </div>
+
+        <div class="form-group">
+          <label for="passDesc">Mô tả</label>
+          <textarea id="passDesc" placeholder="Mô tả tình trạng sản phẩm..."></textarea>
+        </div>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="passPrice">Giá bán (VND)</label>
+            <input type="number" id="passPrice" placeholder="Ví dụ: 150000" />
+          </div>
+
+          <div class="form-group">
+            <label for="passQuantity">Số lượng</label>
+            <input type="number" id="passQuantity" placeholder="Ví dụ: 3" min="1" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="passImage">Thêm hình ảnh</label>
+          <input type="file" id="passImage" accept="image/*" />
+        </div>
+
+        <button class="btn-primary" onclick="postProduct()">Đăng bán</button>
+      </div>
+
+      <h2 class="section-title">Sản phẩm vừa đăng</h2>
+      <div id="passProductsGrid" class="products-grid"></div>
+    </section>
+
+    <section id="cartSection" class="hidden">
+      <h2 class="section-title">Giỏ hàng</h2>
+      <div class="box">
+        <div id="cartItems"></div>
+        <div id="cartTotal" class="cart-total"></div>
+        <div style="margin-top:16px;">
+          <button class="btn-primary" onclick="checkout()">Mua hàng</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="profileSection" class="hidden">
+      <h2 class="section-title">Trang cá nhân</h2>
+
+      <div id="authNotLoggedIn" class="box">
+        <h3 style="margin-bottom: 16px;">Đăng ký / Đăng nhập</h3>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="profileNameInput">Tên</label>
+            <input type="text" id="profileNameInput" placeholder="Nhập họ tên" />
+          </div>
+
+          <div class="form-group">
+            <label for="profileGenderInput">Giới tính</label>
+            <select id="profileGenderInput">
+              <option value="">Chọn giới tính</option>
+              <option value="Nam">Nam</option>
+              <option value="Nữ">Nữ</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="emailInput">Email sinh viên</label>
+          <input type="email" id="emailInput" placeholder="Ví dụ: tenban@ueh.edu.vn" />
+        </div>
+
+        <div class="form-group">
+          <label for="passwordInput">Mật khẩu</label>
+          <input type="password" id="passwordInput" placeholder="Nhập mật khẩu" />
+        </div>
+
+        <div class="top-actions">
+          <button class="small-btn" onclick="registerUser()">Đăng ký</button>
+          <button class="small-btn" onclick="loginUser()">Đăng nhập</button>
+        </div>
+
+        <p style="color:#666; font-size:14px;">
+          Chỉ email có đuôi <b>.edu.vn</b> mới được tạo tài khoản.
+        </p>
+      </div>
+
+      <div id="authLoggedIn" class="box hidden">
+        <div class="profile-info">
+          <p><b>Tên:</b> <span id="showProfileName"></span></p>
+          <p><b>Giới tính:</b> <span id="showProfileGender"></span></p>
+          <p><b>Email:</b> <span id="showProfileEmail"></span></p>
+        </div>
+
+        <div class="top-actions" style="margin-top:16px;">
+          <button class="small-btn" onclick="showEditProfileForm()">Chỉnh sửa thông tin</button>
+          <button class="small-btn danger-btn" onclick="logoutUser()">Đăng xuất</button>
+        </div>
+      </div>
+
+      <div id="editProfileBox" class="box hidden">
+        <h3 style="margin-bottom: 16px;">Chỉnh sửa thông tin cá nhân</h3>
+
+        <div class="row">
+          <div class="form-group">
+            <label for="editNameInput">Tên</label>
+            <input type="text" id="editNameInput" />
+          </div>
+
+          <div class="form-group">
+            <label for="editGenderInput">Giới tính</label>
+            <select id="editGenderInput">
+              <option value="Nam">Nam</option>
+              <option value="Nữ">Nữ</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="small-btn" onclick="saveProfileInfo()">Lưu thông tin</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- CHATBOX -->
+  <div id="chatPopup" class="chat-popup hidden">
+    <div class="chat-sidebar">
+      <div class="chat-sidebar-header">Đoạn chat</div>
+      <div id="conversationList" class="conversation-list"></div>
+    </div>
+
+    <div class="chat-main">
+      <div class="chat-main-header">
+        <span id="chatHeaderTitle">Chat thương lượng</span>
+        <button class="close-btn" onclick="toggleChatPopup()">✕</button>
+      </div>
+
+      <div id="chatMessages" class="chat-main-body"></div>
+
+      <div class="chat-main-footer">
+        <div class="chat-input-row">
+          <textarea id="chatInput" placeholder="Nhập tin nhắn..."></textarea>
+          <button class="small-btn" onclick="sendChat()">Gửi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    © 2026 EcoMarket - Mua bán và pass đồ cho sinh viên
+  </footer>
+
+  <script>
+    const defaultProducts = [
+      {
+        id: 1,
+        name: "Áo thun nữ",
+        desc: "Áo thun basic dễ phối đồ",
+        price: 120000,
+        quantity: 3,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+        seller: "shop@eco.edu.vn"
+      },
+      {
+        id: 2,
+        name: "Giày sneaker trắng",
+        desc: "Sneaker phong cách trẻ trung",
+        price: 350000,
+        quantity: 2,
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80",
+        seller: "shop@eco.edu.vn"
+      },
+      {
+        id: 3,
+        name: "Túi xách nhỏ",
+        desc: "Túi xách tiện lợi đi học đi chơi",
+        price: 280000,
+        quantity: 1,
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=800&q=80",
+        seller: "shop@eco.edu.vn"
+      },
+      {
+        id: 4,
+        name: "Sách kinh tế",
+        desc: "Sách còn mới, pass lại giá tốt",
+        price: 90000,
+        quantity: 5,
+        image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80",
+        seller: "shop@eco.edu.vn"
+      }
+    ];
+
+    let postedProducts = JSON.parse(localStorage.getItem("postedProducts")) || [];
+    let users = JSON.parse(localStorage.getItem("users")) || [];
+    let currentUser = JSON.parse(localStorage.getItem("currentUser")) || null;
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let chats = JSON.parse(localStorage.getItem("ecoChats")) || [];
+    let currentConversation = localStorage.getItem("currentConversation") || "";
+
+    function saveData() {
+      localStorage.setItem("postedProducts", JSON.stringify(postedProducts));
+      localStorage.setItem("users", JSON.stringify(users));
+      localStorage.setItem("currentUser", JSON.stringify(currentUser));
+      localStorage.setItem("cart", JSON.stringify(cart));
+      localStorage.setItem("ecoChats", JSON.stringify(chats));
+      localStorage.setItem("currentConversation", currentConversation);
+    }
+
+    function showMessage(text, type = "success") {
+      const messageArea = document.getElementById("messageArea");
+      messageArea.innerHTML = `<div class="message ${type}">${text}</div>`;
+      setTimeout(() => {
+        messageArea.innerHTML = "";
+      }, 3000);
+    }
+
+    function switchTab(tab) {
+      const sections = {
+        shop: document.getElementById("shopSection"),
+        pass: document.getElementById("passSection"),
+        cart: document.getElementById("cartSection"),
+        profile: document.getElementById("profileSection")
+      };
+
+      const buttons = {
+        shop: document.getElementById("shopTabBtn"),
+        pass: document.getElementById("passTabBtn"),
+        cart: document.getElementById("cartTabBtn"),
+        profile: document.getElementById("profileTabBtn")
+      };
+
+      Object.values(sections).forEach(section => section.classList.add("hidden"));
+      Object.values(buttons).forEach(btn => btn.classList.remove("active"));
+
+      sections[tab].classList.remove("hidden");
+      buttons[tab].classList.add("active");
+
+      if (tab === "pass") renderPassProducts();
+      if (tab === "cart") renderCart();
+      if (tab === "profile") updateAuthUI();
+    }
+
+    function getAllProducts() {
+      return [...defaultProducts, ...postedProducts];
+    }
+
+    function findProductById(id) {
+      const all = getAllProducts();
+      return all.find(p => Number(p.id) === Number(id));
+    }
+
+    function renderProducts() {
+      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("productsGrid");
+
+      const filteredProducts = getAllProducts().filter(product =>
+        product.name.toLowerCase().includes(keyword) ||
+        product.desc.toLowerCase().includes(keyword)
+      );
+
+      if (filteredProducts.length === 0) {
+        grid.innerHTML = `<p class="empty-text">Không tìm thấy sản phẩm phù hợp.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filteredProducts.map(product => {
+        const soldOut = Number(product.quantity) <= 0;
+        return `
+          <div class="card">
+            ${soldOut ? `<div class="sold-badge">Sold out</div>` : ""}
+            <img src="${product.image}" alt="${product.name}">
+            <div class="card-content">
+              <div class="product-name">${product.name}</div>
+              <div class="product-desc">${product.desc}</div>
+              <div class="seller-text">Người bán: ${product.seller || "EcoMarket"}</div>
+              <div class="product-price">${formatPrice(product.price)}</div>
+              <div class="stock-text">Số lượng còn lại: ${product.quantity}</div>
+              <button class="btn-primary ${soldOut ? "btn-disabled" : ""}" ${soldOut ? "disabled" : ""} onclick="addToCart(${product.id})">
+                ${soldOut ? "Hết hàng" : "Thêm vào giỏ hàng"}
+              </button>
+              <button class="btn-primary" onclick="openConversation('${escapeQuotes(product.seller || "EcoMarket")}')">
+                Chat với người bán
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderPassProducts() {
+      const grid = document.getElementById("passProductsGrid");
+
+      if (postedProducts.length === 0) {
+        grid.innerHTML = `<p class="empty-text">Chưa có sản phẩm nào được đăng bán.</p>`;
+        return;
+      }
+
+      grid.innerHTML = postedProducts.map(product => {
+        const soldOut = Number(product.quantity) <= 0;
+        return `
+          <div class="card">
+            ${soldOut ? `<div class="sold-badge">Sold out</div>` : ""}
+            <img src="${product.image}" alt="${product.name}">
+            <div class="card-content">
+              <div class="product-name">${product.name}</div>
+              <div class="product-desc">${product.desc}</div>
+              <div class="seller-text">Người bán: ${product.seller}</div>
+              <div class="product-price">${formatPrice(product.price)}</div>
+              <div class="stock-text">Số lượng còn lại: ${product.quantity}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function addToCart(productId) {
+      const product = findProductById(productId);
+
+      if (!product) {
+        showMessage("Không tìm thấy sản phẩm.", "error");
+        return;
+      }
+
+      if (Number(product.quantity) <= 0) {
+        showMessage("Sản phẩm đã hết hàng.", "error");
+        renderProducts();
+        renderPassProducts();
+        return;
+      }
+
+      cart.push({
+        id: product.id,
+        name: product.name,
+        price: product.price
+      });
+
+      saveData();
+      updateCartTabText();
+      showMessage(`Đã thêm "${product.name}" vào giỏ hàng.`);
+    }
+
+    function renderCart() {
+      const cartItems = document.getElementById("cartItems");
+      const cartTotal = document.getElementById("cartTotal");
+
+      if (cart.length === 0) {
+        cartItems.innerHTML = `<p class="empty-text">Giỏ hàng đang trống.</p>`;
+        cartTotal.textContent = "";
+        return;
+      }
+
+      cartItems.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+          <div>
+            <b>${item.name}</b><br>
+            <span>${formatPrice(item.price)}</span>
+          </div>
+          <button class="small-btn danger-btn" onclick="removeCartItem(${index})">Xóa</button>
+        </div>
+      `).join("");
+
+      const total = cart.reduce((sum, item) => sum + item.price, 0);
+      cartTotal.textContent = `Tổng cộng: ${formatPrice(total)}`;
+    }
+
+    function removeCartItem(index) {
+      cart.splice(index, 1);
+      saveData();
+      renderCart();
+      updateCartTabText();
+      showMessage("Đã xóa sản phẩm khỏi giỏ hàng.");
+    }
+
+    function checkout() {
+      if (!currentUser) {
+        showMessage("Bạn phải đăng nhập bằng email .edu.vn để mua hàng.", "error");
+        switchTab("profile");
+        return;
+      }
+
+      if (cart.length === 0) {
+        showMessage("Giỏ hàng đang trống.", "error");
+        return;
+      }
+
+      for (let item of cart) {
+        let updated = false;
+
+        const defaultIndex = defaultProducts.findIndex(p => Number(p.id) === Number(item.id));
+        if (defaultIndex !== -1) {
+          if (defaultProducts[defaultIndex].quantity > 0) {
+            defaultProducts[defaultIndex].quantity -= 1;
+          }
+          updated = true;
+        }
+
+        const postedIndex = postedProducts.findIndex(p => Number(p.id) === Number(item.id));
+        if (postedIndex !== -1) {
+          if (postedProducts[postedIndex].quantity > 0) {
+            postedProducts[postedIndex].quantity -= 1;
+          }
+          updated = true;
+        }
+
+        if (!updated) {
+          console.log("Không tìm thấy sản phẩm:", item.id);
+        }
+      }
+
+      cart = [];
+      saveData();
+      renderCart();
+      renderProducts();
+      renderPassProducts();
+      updateCartTabText();
+      showMessage("Mua hàng thành công. Sản phẩm đã được cập nhật số lượng.");
+    }
+
+    function validateEduEmail(email) {
+      return email.toLowerCase().endsWith(".edu.vn");
+    }
+
+    function registerUser() {
+      const name = document.getElementById("profileNameInput").value.trim();
+      const gender = document.getElementById("profileGenderInput").value;
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value.trim();
+
+      if (!name || !gender || !email || !password) {
+        showMessage("Vui lòng nhập đầy đủ tên, giới tính, email và mật khẩu.", "error");
+        return;
+      }
+
+      if (!validateEduEmail(email)) {
+        showMessage("Chỉ chấp nhận email có đuôi .edu.vn", "error");
+        return;
+      }
+
+      const existed = users.find(user => user.email === email);
+      if (existed) {
+        showMessage("Email này đã được đăng ký.", "error");
+        return;
+      }
+
+      const newUser = { name, gender, email, password };
+      users.push(newUser);
+      currentUser = { name, gender, email };
+      saveData();
+      updateAuthUI();
+      showMessage("Đăng ký thành công.");
+    }
+
+    function loginUser() {
+      const email = document.getElementById("emailInput").value.trim();
+      const password = document.getElementById("passwordInput").value.trim();
+
+      if (!email || !password) {
+        showMessage("Vui lòng nhập email và mật khẩu.", "error");
+        return;
+      }
+
+      if (!validateEduEmail(email)) {
+        showMessage("Chỉ chấp nhận email có đuôi .edu.vn", "error");
+        return;
+      }
+
+      const foundUser = users.find(user => user.email === email && user.password === password);
+
+      if (!foundUser) {
+        showMessage("Sai email hoặc mật khẩu.", "error");
+        return;
+      }
+
+      currentUser = {
+        name: foundUser.name,
+        gender: foundUser.gender,
+        email: foundUser.email
+      };
+
+      saveData();
+      updateAuthUI();
+      showMessage("Đăng nhập thành công.");
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      saveData();
+      updateAuthUI();
+      showMessage("Bạn đã đăng xuất.");
+    }
+
+    function updateAuthUI() {
+      const notLoggedIn = document.getElementById("authNotLoggedIn");
+      const loggedIn = document.getElementById("authLoggedIn");
+      const editBox = document.getElementById("editProfileBox");
+
+      if (currentUser) {
+        notLoggedIn.classList.add("hidden");
+        loggedIn.classList.remove("hidden");
+        editBox.classList.add("hidden");
+
+        document.getElementById("showProfileName").textContent = currentUser.name;
+        document.getElementById("showProfileGender").textContent = currentUser.gender;
+        document.getElementById("showProfileEmail").textContent = currentUser.email;
+      } else {
+        notLoggedIn.classList.remove("hidden");
+        loggedIn.classList.add("hidden");
+        editBox.classList.add("hidden");
+      }
+    }
+
+    function showEditProfileForm() {
+      if (!currentUser) return;
+
+      document.getElementById("editProfileBox").classList.remove("hidden");
+      document.getElementById("editNameInput").value = currentUser.name;
+      document.getElementById("editGenderInput").value = currentUser.gender;
+    }
+
+    function saveProfileInfo() {
+      if (!currentUser) return;
+
+      const newName = document.getElementById("editNameInput").value.trim();
+      const newGender = document.getElementById("editGenderInput").value;
+
+      if (!newName || !newGender) {
+        showMessage("Vui lòng điền đầy đủ thông tin.", "error");
+        return;
+      }
+
+      currentUser.name = newName;
+      currentUser.gender = newGender;
+
+      const userIndex = users.findIndex(user => user.email === currentUser.email);
+      if (userIndex !== -1) {
+        users[userIndex].name = newName;
+        users[userIndex].gender = newGender;
+      }
+
+      saveData();
+      updateAuthUI();
+      showMessage("Cập nhật thông tin cá nhân thành công.");
+    }
+
+    function postProduct() {
+      if (!currentUser) {
+        showMessage("Bạn phải đăng nhập mới được đăng bán sản phẩm.", "error");
+        switchTab("profile");
+        return;
+      }
+
+      const name = document.getElementById("passName").value.trim();
+      const desc = document.getElementById("passDesc").value.trim();
+      const price = document.getElementById("passPrice").value.trim();
+      const quantity = document.getElementById("passQuantity").value.trim();
+      const imageInput = document.getElementById("passImage");
+      const file = imageInput.files[0];
+
+      if (!name || !desc || !price || !quantity) {
+        showMessage("Vui lòng nhập đầy đủ tên sản phẩm, mô tả, giá và số lượng.", "error");
+        return;
+      }
+
+      if (Number(quantity) < 1) {
+        showMessage("Số lượng phải lớn hơn hoặc bằng 1.", "error");
+        return;
+      }
+
+      if (!file) {
+        showMessage("Vui lòng thêm hình ảnh sản phẩm.", "error");
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const newProduct = {
+          id: Date.now(),
+          name,
+          desc,
+          price: Number(price),
+          quantity: Number(quantity),
+          image: e.target.result,
+          seller: currentUser.email
+        };
+
+        postedProducts.unshift(newProduct);
+        saveData();
+        renderProducts();
+        renderPassProducts();
+
+        document.getElementById("passName").value = "";
+        document.getElementById("passDesc").value = "";
+        document.getElementById("passPrice").value = "";
+        document.getElementById("passQuantity").value = "";
+        document.getElementById("passImage").value = "";
+
+        showMessage("Đăng bán sản phẩm thành công.");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleChatPopup() {
+      const popup = document.getElementById("chatPopup");
+      popup.classList.toggle("hidden");
+      renderConversationList();
+      renderMessages();
+    }
+
+    function getConversationKey(otherPerson) {
+      if (!currentUser) return "";
+      const users = [currentUser.email, otherPerson].sort();
+      return users.join("__");
+    }
+
+    function openConversation(otherPerson) {
+      if (!currentUser) {
+        showMessage("Bạn phải đăng nhập mới được chat.", "error");
+        switchTab("profile");
+        return;
+      }
+
+      currentConversation = getConversationKey(otherPerson);
+      document.getElementById("chatPopup").classList.remove("hidden");
+      saveData();
+      renderConversationList();
+      renderMessages();
+    }
+
+    function getConversationDisplayName(key) {
+      if (!currentUser || !key) return "Đoạn chat";
+      const parts = key.split("__");
+      return parts.find(p => p !== currentUser.email) || "Người dùng";
+    }
+
+    function renderConversationList() {
+      const list = document.getElementById("conversationList");
+
+      if (!currentUser) {
+        list.innerHTML = `<div class="conversation-item"><div class="conversation-name">Chưa đăng nhập</div></div>`;
+        return;
+      }
+
+      const myChats = chats.filter(chat => chat.participants.includes(currentUser.email));
+
+      const uniqueKeys = [...new Set(myChats.map(chat => chat.conversationKey))];
+
+      if (uniqueKeys.length === 0) {
+        list.innerHTML = `<div class="conversation-item"><div class="conversation-name">Chưa có cuộc trò chuyện</div></div>`;
+        return;
+      }
+
+      list.innerHTML = uniqueKeys.map(key => {
+        const convoMessages = myChats.filter(chat => chat.conversationKey === key);
+        const lastMsg = convoMessages[convoMessages.length - 1];
+        const displayName = getConversationDisplayName(key);
+
+        return `
+          <div class="conversation-item ${currentConversation === key ? "active" : ""}" onclick="selectConversation('${escapeQuotes(key)}')">
+            <div class="conversation-name">${displayName}</div>
+            <div class="conversation-preview">${lastMsg ? lastMsg.text : "Chưa có tin nhắn"}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectConversation(key) {
+      currentConversation = key;
+      saveData();
+      renderConversationList();
+      renderMessages();
+    }
+
+    function renderMessages() {
+      const messagesBox = document.getElementById("chatMessages");
+      const title = document.getElementById("chatHeaderTitle");
+
+      if (!currentUser) {
+        title.textContent = "Chat thương lượng";
+        messagesBox.innerHTML = `<p class="empty-text">Bạn cần đăng nhập để sử dụng chat.</p>`;
+        return;
+      }
+
+      if (!currentConversation) {
+        title.textContent = "Chat thương lượng";
+        messagesBox.innerHTML = `<p class="empty-text">Chọn một cuộc trò chuyện để bắt đầu.</p>`;
+        return;
+      }
+
+      title.textContent = getConversationDisplayName(currentConversation);
+
+      const filtered = chats.filter(chat => chat.conversationKey === currentConversation);
+
+      if (filtered.length === 0) {
+        messagesBox.innerHTML = `<p class="empty-text">Chưa có tin nhắn nào.</p>`;
+        return;
+      }
+
+      messagesBox.innerHTML = filtered.map(chat => {
+        const isMe = chat.senderEmail === currentUser.email;
+        return `
+          <div class="chat-bubble ${isMe ? "chat-me" : "chat-other"}">
+            <b>${chat.senderName}</b><br>
+            ${chat.text}
+            <div class="chat-meta">${chat.time}</div>
+          </div>
+        `;
+      }).join("");
+
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+
+    function sendChat() {
+      const chatInput = document.getElementById("chatInput");
+      const text = chatInput.value.trim();
+
+      if (!currentUser) {
+        showMessage("Bạn phải đăng nhập mới được sử dụng chat.", "error");
+        switchTab("profile");
+        return;
+      }
+
+      if (!currentConversation) {
+        showMessage("Hãy chọn người muốn nhắn trước.", "error");
+        return;
+      }
+
+      if (!text) {
+        showMessage("Vui lòng nhập nội dung tin nhắn.", "error");
+        return;
+      }
+
+      const otherPerson = getConversationDisplayName(currentConversation);
+
+      chats.push({
+        conversationKey: currentConversation,
+        participants: [currentUser.email, otherPerson].sort(),
+        senderEmail: currentUser.email,
+        senderName: currentUser.name || currentUser.email,
+        text,
+        time: new Date().toLocaleString("vi-VN")
+      });
+
+      chatInput.value = "";
+      saveData();
+      renderConversationList();
+      renderMessages();
+      updateChatBadge();
+    }
+
+    function updateChatBadge() {
+      const badge = document.getElementById("chatBadge");
+      if (!currentUser) {
+        badge.textContent = "0";
+        return;
+      }
+
+      const count = chats.filter(chat => chat.participants.includes(currentUser.email)).length;
+      badge.textContent = count > 99 ? "99+" : count;
+    }
+
+    function updateCartTabText() {
+      const cartBtn = document.getElementById("cartTabBtn");
+      cartBtn.textContent = `Giỏ hàng (${cart.length})`;
+    }
+
+    function formatPrice(price) {
+      return Number(price).toLocaleString("vi-VN") + "đ";
+    }
+
+    function escapeQuotes(text) {
+      return String(text).replace(/'/g, "\\'");
+    }
+
+    renderProducts();
+    renderPassProducts();
+    renderCart();
+    updateAuthUI();
+    updateCartTabText();
+    renderConversationList();
+    renderMessages();
+    updateChatBadge();
+  </script>
+</body>
+</html>
